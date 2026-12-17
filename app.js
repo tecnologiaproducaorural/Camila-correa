@@ -258,7 +258,7 @@ function fAt(a={}){
  const cob=()=>{const id=$('fcid').value,l=id?pacDe(id,$('fs').value):[];if(a.pac&&!l.some(p=>p.id===a.pac)&&pega('pacotes',a.pac))l.unshift(pega('pacotes',a.pac));const antes=$('fp').value;$('lp').hidden=!l.length;$('fp').innerHTML=opt([...l.map(p=>[p.id,`Pacote: sessão ${a.pac===p.id?usadas(p):usadas(p)+1} de ${p.total}`]),['','Cobrar avulso']],a.id&&!antes?a.pac||'':antes||l[0]?.id||'');$('dv').hidden=!!$('fp').value};
  const val=()=>{const s=pega('servicos',$('fs').value);if(s)$('fv').value=String(s.valor).replace('.',',');cob()};
  $('fs').onchange=val;$('fp').onchange=()=>$('dv').hidden=!!$('fp').value;ligaC(cob);if(!a.id)val()}
-const desenho=s=>s&&/^[ML\d .-]*$/.test(s.d)?`<svg viewBox="0 0 ${+s.w} ${+s.h}" role="img" aria-label="Assinatura"><path d="${s.d}" fill="none" stroke="#12332d" stroke-width="${Math.max(2,s.w/180)}" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'';
+const desenho=s=>s&&/^[ML\d .-]*$/.test(s.d)?`<svg viewBox="0 0 ${+s.w} ${+s.h}" role="img" aria-label="Assinatura"><path d="${s.d}" fill="none" stroke="#3b1622" stroke-width="${Math.max(2,s.w/180)}" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'';
 function vAt(id){const a=pega('atendimentos',id);if(!a)return fecha();refaz=()=>vAt(id);
  abre('Ficha do atendimento',`<p><b>${esc(nomeC(a))}</b></p><p>${esc(a.servNome)}</p><p>${cap(extenso(a.data))}/${a.data.slice(0,4)} às ${esc(a.hora)}</p><p style="margin-top:8px"><b>${a.pac?'Sessão de pacote':rs(a.valor)}</b> ${a.pac?'':`<span class="st ${a.pago?'confirmado':'deve'}">${a.pago?'Pago, '+esc(a.forma):'A receber'}</span>`}</p>${a.obs?`<p style="margin-top:10px;white-space:pre-wrap">${esc(a.obs)}</p>`:''}
  ${a.ass?`<div class="assin">${desenho(a.ass)}Assinado por ${esc(nomeC(a))} em ${esc(a.ass.em)}</div><p class="mut" style="margin-top:6px">${DECL}</p>`:''}
@@ -269,7 +269,7 @@ function vAt(id){const a=pega('atendimentos',id);if(!a)return fecha();refaz=()=>
 function assina(id){const a=pega('atendimentos',id),D=$('ass');let tr=[],at=null;
  D.innerHTML=`<div class="cx"><div class="dt"><h2>${esc(nomeC(a))}</h2><button class="ico" id="asx" aria-label="Fechar sem assinar">${IC.x}</button></div><p><b>${esc(a.servNome)}</b>, ${br(a.data)} às ${esc(a.hora)}</p><p class="mut">${DECL}</p><div class="cv"><canvas id="cv"></canvas></div><div class="bts" style="margin-bottom:0"><button class="b" id="asl">Limpar</button><button class="b p" id="ass-ok" style="flex:2">Salvar assinatura</button></div></div>`;
  D.showModal();const c=$('cv'),g=c.getContext('2d');
- const pinta=()=>{const r=c.getBoundingClientRect(),k=devicePixelRatio||1;c.width=r.width*k;c.height=r.height*k;g.scale(k,k);g.lineWidth=2.6;g.lineCap=g.lineJoin='round';g.strokeStyle='#12332d';for(const t of tr){g.beginPath();g.moveTo(...t[0]);t.slice(1).forEach(p=>g.lineTo(...p));g.stroke()}};
+ const pinta=()=>{const r=c.getBoundingClientRect(),k=devicePixelRatio||1;c.width=r.width*k;c.height=r.height*k;g.scale(k,k);g.lineWidth=2.6;g.lineCap=g.lineJoin='round';g.strokeStyle='#3b1622';for(const t of tr){g.beginPath();g.moveTo(...t[0]);t.slice(1).forEach(p=>g.lineTo(...p));g.stroke()}};
  const ro=new ResizeObserver(pinta);ro.observe(c);
  const pt=e=>{const r=c.getBoundingClientRect();return[Math.round(e.clientX-r.left),Math.round(e.clientY-r.top)]};
  c.onpointerdown=e=>{if(at)return;try{c.setPointerCapture(e.pointerId)}catch(x){}at=[pt(e)];at.pid=e.pointerId;tr.push(at)};
@@ -289,10 +289,10 @@ const tabTxt=()=>{const l=s=>`${s.nome}: ${rs(s.valor)}`,b=servs().filter(s=>s.s
 async function tabImg(){
  await document.fonts.load('700 40px Figtree');
  const a=procs(),b=servs().filter(s=>s.sessoes),W=1080,lh=92,H=Math.max(1350,640+a.length*lh+(b.length?130+b.length*lh:0)+60),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
- g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#5cceb4';g.fillRect(0,0,W,470);
- g.save();g.translate(W/2,235);g.scale(4.900,4.900);g.translate(-187,-175);g.fillStyle=g.strokeStyle='#0e3a33';g.fill(new Path2D(LO));g.fill(new Path2D(TX));g.stroke(new Path2D(LI));g.restore();
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#f89bb4';g.fillRect(0,0,W,470);
+ g.save();g.translate(W/2,235);g.scale(4.900,4.900);g.translate(-187,-175);g.fillStyle=g.strokeStyle='#4d0f23';g.fill(new Path2D(LO));g.fill(new Path2D(TX));g.stroke(new Path2D(LI));g.restore();
  let y=570;const F=(w,s)=>g.font=`${w} ${s}px Figtree,sans-serif`;
- const bl=(t,l)=>{F(750,46);g.fillStyle='#0e3a33';g.textAlign='left';g.fillText(t,80,y);y+=84;for(const s of l){g.fillStyle='#12332d';g.textAlign='right';F(700,40);const v=rs(s.valor),vw=g.measureText(v).width;g.fillText(v,W-80,y);g.textAlign='left';let z=40;F(500,z);while(g.measureText(s.nome).width>W-200-vw&&z>22)F(500,--z);g.fillText(s.nome,80,y);g.fillStyle='#f89bb4';g.fillRect(80,y+28,W-160,2);y+=lh}y+=46};
+ const bl=(t,l)=>{F(750,46);g.fillStyle='#4d0f23';g.textAlign='left';g.fillText(t,80,y);y+=84;for(const s of l){g.fillStyle='#3b1622';g.textAlign='right';F(700,40);const v=rs(s.valor),vw=g.measureText(v).width;g.fillText(v,W-80,y);g.textAlign='left';let z=40;F(500,z);while(g.measureText(s.nome).width>W-200-vw&&z>22)F(500,--z);g.fillText(s.nome,80,y);g.fillStyle='#5cceb4';g.fillRect(80,y+28,W-160,2);y+=lh}y+=46};
  bl('Tabela de preços',a);if(b.length)bl('Pacotes',b);
  return new Promise(ok=>c.toBlob(ok,'image/png'))}
 let figura=null;
