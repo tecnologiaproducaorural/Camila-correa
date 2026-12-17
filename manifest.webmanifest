@@ -1,0 +1,1 @@
+{"name": "Camila Corrêa Fisioterapeuta", "short_name": "Camila Corrêa", "lang": "pt-BR", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#F89BB4", "icons": [{"src": "icone.svg", "sizes": "any", "type": "image/svg+xml"}, {"src": "icone-mask.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}]}
